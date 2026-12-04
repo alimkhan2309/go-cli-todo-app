@@ -2,10 +2,13 @@
 [x] Redo fibbanacii
 [x] deep dive into arrays, slices, maps
 
-Go: Methods and interfaces
-1 HPBN chapter
-Arrays and slices
+[O] Go: Methods and interfaces
+[O] LGWT: Structs, methods & interfaces
+[o] HPBN chapter 1 (latency and bandwidth). Run curl -v https://go.dev
 
+[O] WC Clone:
+ read it with bufio.Scanner
+ count lines
+ wc: count words and bytes, add -l -w -c flags with the flag package, table-driven tests
 
-Start the wc clone: open a file with os, read it with bufio.Scanner, count lines
-
+[o] SQLBolt lessons 1–3
