@@ -8,7 +8,6 @@ package wc
 import (
 	//"io/fs"
 	"errors"
-	"fmt"
 	"os"
 	"strings"
 )
@@ -43,8 +42,8 @@ func ReadFile(filename string) ([]byte, error) {
 		return nil, errors.New("Failed to read file")
 	}
 	data := make([]byte, 100)
-	count, err := file.Read(data)
-	fmt.Printf("ReadFile: count: %d\n", count)
+	_, err = file.Read(data)
+	// fmt.Printf("ReadFile: count: %d\n", count)
 	// getSize := func() int {
 	// 	return count
 	// }
@@ -55,6 +54,15 @@ func WordCount(filename string) int {
 	data, _ := ReadFile(filename)
 	str := string(data)
 	stringSplice := strings.Split(str, " ")
+	return len(stringSplice)
+}
+
+func LineCount(filename string) int {
+	data, _ := ReadFile(filename)
+	str := string(data)
+	stringSplice := strings.Split(str, "\r\n")
+	// fmt.Printf("LineCount: %q \n", stringSplice)
+	//fmt.Println(len(stringSplice))
 	return len(stringSplice)
 }
 

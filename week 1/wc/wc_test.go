@@ -4,7 +4,7 @@ import (
 	//"os"
 	//"io"
 	//"io/fs"
-	"fmt"
+
 	"os"
 	"path/filepath"
 	"testing"
@@ -25,7 +25,7 @@ func TestOpenFile(t *testing.T) {
 	handleErr(err, t)
 	defer f.Close()
 
-	fmt.Printf("Open File: data: %T\n", f)
+	// fmt.Printf("Open File: data: %T\n", f)
 
 }
 func TestReadFile(t *testing.T) {
@@ -44,12 +44,20 @@ func TestGetFileSize(t *testing.T) {
 		t.Fatal("error")
 	}
 	want := 3
+	compare(got, want, t)
+}
+func TestLineCount(t *testing.T) {
+	got := wc.LineCount(testFile)
+	want := 2
+	compare(got, want, t)
+}
 
+func compare(got, want any, t *testing.T) {
 	if got != want {
 		t.Errorf("Got: %d, want %d \n", got, want)
 	}
-}
 
+}
 func handleErr(err error, t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
