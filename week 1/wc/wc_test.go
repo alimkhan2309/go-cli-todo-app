@@ -1,38 +1,57 @@
 package wc_test
 
 import (
+	//"os"
+	//"io"
+	//"io/fs"
 	"fmt"
+	"os"
+	"path/filepath"
 	"testing"
-	"testing/fstest"
 
-	wc "example.com" // replace with your module path from go.mod
+	"github.com/alim/wc"
 )
 
-func TestReadText(t *testing.T) {
-	memFS := fstest.MapFS{
-		"note.txt": {Data: []byte("hello")},
-	}
+const testFile = "notes.txt"
 
-	got, err := wc.ReadText(memFS, "note.txt")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
+func TestOpenFile(t *testing.T) {
+	// Create a file system and add our test file
+	dir := t.TempDir()
+	path := filepath.Join(dir, "input.txt")
+	if err := os.WriteFile(path, []byte("one two\nthree"), 0o600); err != nil {
+		t.Fatal(err)
 	}
-	if got != "hello" {
-		t.Errorf("got %q, want %q", got, "hello")
+	f, err := wc.OpenFile(testFile)
+	handleErr(err, t)
+	defer f.Close()
+
+	fmt.Printf("Open File: data: %T\n", f)
+
+}
+func TestReadFile(t *testing.T) {
+	// filepath.Join(t.TempDir(), testFile)
+	data, err := wc.ReadFile(testFile)
+	// handleErr(err, t)
+	if data == nil {
+		t.Fatal(err)
 	}
 }
-func TestCountLines(t *testing.T) {
-	memFS := fstest.MapFS{
-		"notes.txt": {Data: []byte("hello \n\n\n")},
-	}
 
-	got, err := wc.CountLines(memFS, "notes.txt")
-	want := 3
-	fmt.Println(got)
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
+func TestGetFileSize(t *testing.T) {
+	got := wc.WordCount(testFile)
+
+	if got <= 0 {
+		t.Fatal("error")
 	}
+	want := 3
+
 	if got != want {
-		t.Errorf("got %d, want %d", got, want)
+		t.Errorf("Got: %d, want %d \n", got, want)
+	}
+}
+
+func handleErr(err error, t *testing.T) {
+	if err != nil {
+		t.Fatal(err)
 	}
 }
