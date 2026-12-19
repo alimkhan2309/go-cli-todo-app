@@ -4,25 +4,19 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
-	"os"
 	"strings"
 )
 
 var ErrCouldNotFindCommand = errors.New("could not find command")
+var ErrAddTaskExists = errors.New("add: Can't add, item already exists")
 
-type Todolist map[string]bool
-
-func main() {
-
-	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Print("Enter command: ")
-	got, _ := ReadInput(*scanner)
-	fmt.Println(got)
+type Task struct {
+	name      string
+	completed bool
 }
+type Todolist map[string]Task
 
 func ReadInput(scanner bufio.Scanner) (text string, err error) {
-
-	// scanner.Scan()
 	if scanner.Scan() {
 		text = scanner.Text()
 		err = nil
@@ -51,6 +45,30 @@ func disectCommandExpression(commandExpression string) (arr []string, err error)
 	return
 }
 
-func (t Todolist) Add(item string) {
-	t[item] = false
+func (t Todolist) Add(item string) error {
+	newTask := Task{item, false}
+	_, ok := t[item]
+	if ok {
+		return ErrAddTaskExists
+	}
+	t[item] = newTask
+	return nil
+}
+
+func (t Todolist) List() string {
+	returnString := "\n"
+	// want := "\n" +
+	// 	"[O] clean\n" +
+	// 	"[X] cook\n" +
+	// 	"[O] read\n"
+	for _, v := range t {
+		c := "O"
+		if v.completed {
+			c = "X"
+		}
+		returnString += fmt.Sprintf("[%v] %v\n", c, v.name)
+	}
+	fmt.Println("returnString:")
+	fmt.Println(returnString)
+	return returnString
 }
